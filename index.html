@@ -799,7 +799,7 @@
       font-weight: 500;
     }
 
-    /* Inquiry Form Card */
+    /* Email Guide Card */
     .form-card {
       background: #ffffff;
       border: 1px solid var(--border-light);
@@ -816,52 +816,52 @@
     .form-card .form-sub {
       font-size: 0.92rem;
       color: var(--text-muted);
-      margin-bottom: 22px;
+      margin-bottom: 20px;
     }
 
-    .form-row {
+    .guide-list {
+      list-style: none;
+      margin: 0 0 22px;
+      padding: 0;
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 14px;
+      gap: 12px;
     }
 
-    .field {
-      margin-bottom: 14px;
-    }
-
-    .field label {
-      display: block;
-      font-size: 0.85rem;
-      font-weight: 600;
-      color: #334155;
-      margin-bottom: 6px;
-    }
-
-    .field input,
-    .field select,
-    .field textarea {
-      width: 100%;
-      padding: 11px 14px;
-      border-radius: 10px;
-      border: 1px solid #cbd5e1;
-      font-family: inherit;
+    .guide-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
       font-size: 0.94rem;
-      color: var(--text-main);
-      background: #ffffff;
-      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+      color: #334155;
     }
 
-    .field input:focus,
-    .field select:focus,
-    .field textarea:focus {
-      outline: none;
-      border-color: var(--accent);
-      box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.15);
+    .guide-num {
+      flex-shrink: 0;
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      color: var(--accent);
+      font-size: 0.8rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 2px;
     }
 
-    .field textarea {
-      min-height: 110px;
-      resize: vertical;
+    .template-box {
+      background: #f8fafc;
+      border: 1px solid var(--border-light);
+      border-radius: 12px;
+      padding: 16px 18px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.84rem;
+      line-height: 1.65;
+      color: #1e293b;
+      white-space: pre-wrap;
+      margin-bottom: 18px;
     }
 
     .form-actions {
@@ -1413,67 +1413,42 @@
           </div>
 
           <div class="form-card">
-            <h3>Quick Inquiry Email Builder</h3>
-            <p class="form-sub">Fill out the details below to automatically draft your email to <strong>ma1041509488@gmail.com</strong>.</p>
+            <h3>What to Include in Your Email</h3>
+            <p class="form-sub">No web forms needed—simply email <strong>ma1041509488@gmail.com</strong> directly with the details below so our specialist can quote quickly.</p>
 
-            <form id="inquiryForm">
-              <div class="form-row">
-                <div class="field">
-                  <label for="buyerName">Your Name</label>
-                  <input type="text" id="buyerName" placeholder="e.g., Alex Morgan" required />
-                </div>
-                <div class="field">
-                  <label for="buyerEmail">Your Email</label>
-                  <input type="email" id="buyerEmail" placeholder="you@domain.com" required />
-                </div>
-              </div>
+            <ul class="guide-list">
+              <li>
+                <span class="guide-num">1</span>
+                <span><strong>Product Category &amp; Style:</strong> Bags, fashion jewelry, watches, Shenzhen electronics, home decor, or other custom items.</span>
+              </li>
+              <li>
+                <span class="guide-num">2</span>
+                <span><strong>Quantity &amp; Customization:</strong> Estimated bulk quantity, target budget, and any OEM/ODM logo or packaging needs.</span>
+              </li>
+              <li>
+                <span class="guide-num">3</span>
+                <span><strong>Preferred Follow-Up Contact:</strong> Leave your WhatsApp, Telegram, Facebook, or Instagram handle for faster 1-on-1 communication.</span>
+              </li>
+            </ul>
 
-              <div class="form-row">
-                <div class="field">
-                  <label for="chatPlatform">Preferred Follow-Up App</label>
-                  <select id="chatPlatform">
-                    <option value="WhatsApp">WhatsApp</option>
-                    <option value="Telegram">Telegram</option>
-                    <option value="Facebook">Facebook</option>
-                    <option value="Instagram">Instagram</option>
-                    <option value="Email Only">Email Only</option>
-                  </select>
-                </div>
-                <div class="field">
-                  <label for="chatHandle">Contact Number / Handle</label>
-                  <input type="text" id="chatHandle" placeholder="e.g., +1 555 123 4567 or @handle" />
-                </div>
-              </div>
+            <div class="template-box" id="emailTemplate">Subject: Wholesale Sourcing Inquiry
 
-              <div class="form-row">
-                <div class="field">
-                  <label for="category">Product Category</label>
-                  <select id="category">
-                    <option value="Bags & Leather Goods (OEM/ODM)">Bags &amp; Leather Goods (OEM/ODM)</option>
-                    <option value="Fashion Jewelry & Accessories">Fashion Jewelry &amp; Accessories</option>
-                    <option value="Watches & Timepieces (Private Label)">Watches &amp; Timepieces (Private Label)</option>
-                    <option value="Shenzhen Electronics & Tech Accessories">Shenzhen Electronics &amp; Tech Accessories</option>
-                    <option value="Home Decor & Lifestyle">Home Decor &amp; Lifestyle</option>
-                    <option value="Other Custom Sourcing Request">Other Custom Sourcing Request</option>
-                  </select>
-                </div>
-                <div class="field">
-                  <label for="quantity">Estimated Order Quantity</label>
-                  <input type="text" id="quantity" placeholder="e.g., 200 pcs / mixed batch" />
-                </div>
-              </div>
+Hello ChinaSource Direct Team,
 
-              <div class="field">
-                <label for="details">Product Details &amp; Customization Needs</label>
-                <textarea id="details" placeholder="Share style, materials, target unit price, logo/packaging customization, and shipping country..." required></textarea>
-              </div>
+I am interested in bulk OEM/ODM sourcing:
+- Product Category:
+- Estimated Quantity:
+- Target Unit Price / Specs:
+- Destination Country:
+- Preferred Follow-Up (WhatsApp / Telegram / Facebook / Instagram):
 
-              <div class="form-actions">
-                <button type="submit" class="btn btn-primary">Send via Email App</button>
-                <button type="button" class="btn btn-outline-dark" id="copyInquiryBtn">Copy Inquiry Text</button>
-              </div>
-              <div class="form-feedback" id="formFeedback" aria-live="polite"></div>
-            </form>
+Thank you!</div>
+
+            <div class="form-actions">
+              <a class="btn btn-primary" href="mailto:ma1041509488@gmail.com?subject=Wholesale%20Sourcing%20Inquiry">Email Us Now</a>
+              <button type="button" class="btn btn-outline-dark" id="copyTemplateBtn">Copy Email Template</button>
+            </div>
+            <div class="form-feedback" id="templateFeedback" aria-live="polite"></div>
           </div>
         </div>
       </div>
@@ -1542,59 +1517,16 @@
         });
       }
 
-      function buildInquiryText() {
-        const name = document.getElementById('buyerName').value.trim() || 'N/A';
-        const email = document.getElementById('buyerEmail').value.trim() || 'N/A';
-        const platform = document.getElementById('chatPlatform').value;
-        const handle = document.getElementById('chatHandle').value.trim() || 'N/A';
-        const category = document.getElementById('category').value;
-        const quantity = document.getElementById('quantity').value.trim() || 'To be discussed';
-        const details = document.getElementById('details').value.trim() || 'N/A';
+      // Copy email template button
+      const copyTemplateBtn = document.getElementById('copyTemplateBtn');
+      const emailTemplate = document.getElementById('emailTemplate');
+      const templateFeedback = document.getElementById('templateFeedback');
 
-        return {
-          subject: 'Wholesale Sourcing Inquiry - ' + category,
-          body: [
-            'Hello ChinaSource Direct Team,',
-            '',
-            'I would like to request a quotation and matching factory profiles:',
-            '',
-            'Name: ' + name,
-            'Reply Email: ' + email,
-            'Preferred Follow-Up: ' + platform + ' (' + handle + ')',
-            'Product Category: ' + category,
-            'Estimated Quantity: ' + quantity,
-            '',
-            'Product Details & Customization Requirements:',
-            details,
-            '',
-            'Thank you!'
-          ].join('\n')
-        };
-      }
-
-      const inquiryForm = document.getElementById('inquiryForm');
-      const copyInquiryBtn = document.getElementById('copyInquiryBtn');
-      const formFeedback = document.getElementById('formFeedback');
-
-      if (inquiryForm) {
-        inquiryForm.addEventListener('submit', function (event) {
-          event.preventDefault();
-          const inquiry = buildInquiryText();
-          const mailtoUrl =
-            'mailto:' + TARGET_EMAIL +
-            '?subject=' + encodeURIComponent(inquiry.subject) +
-            '&body=' + encodeURIComponent(inquiry.body);
-          formFeedback.textContent = 'Opening your email app with your drafted inquiry...';
-          window.location.href = mailtoUrl;
-        });
-      }
-
-      if (copyInquiryBtn) {
-        copyInquiryBtn.addEventListener('click', function () {
-          const inquiry = buildInquiryText();
-          const fullText = 'To: ' + TARGET_EMAIL + '\nSubject: ' + inquiry.subject + '\n\n' + inquiry.body;
-          copyText(fullText, function () {
-            formFeedback.textContent = 'Inquiry text copied! You can paste it directly into Gmail or any email app.';
+      if (copyTemplateBtn && emailTemplate) {
+        copyTemplateBtn.addEventListener('click', function () {
+          const text = 'To: ' + TARGET_EMAIL + '\n' + emailTemplate.textContent.trim();
+          copyText(text, function () {
+            templateFeedback.textContent = 'Template copied! Paste it into Gmail or any email app.';
           });
         });
       }
